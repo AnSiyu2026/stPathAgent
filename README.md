@@ -43,6 +43,40 @@ All implementations are under `pathology_agent/`. LLM prompts are packaged under
 `pathology_agent/configs/`. Patho-R1 image-description prompts are in
 `pathology_agent/pathor1_wrapper.py`.
 
+## Official tool repositories
+
+Obtain external code and checkpoints through the original projects below. Each
+project documents installation, model access and applicable license terms.
+
+| Tool | Role in stPathAgent | Official code repository |
+| --- | --- | --- |
+| TRIDENT | Tissue segmentation, WSI coordinates and patch reading | [mahmoodlab/TRIDENT](https://github.com/mahmoodlab/TRIDENT) |
+| HEST | Tissue segmenter used through TRIDENT | [mahmoodlab/HEST](https://github.com/mahmoodlab/HEST) |
+| GigaPath | Frozen patch encoder for expression prediction | [prov-gigapath/prov-gigapath](https://github.com/prov-gigapath/prov-gigapath) |
+| STPath | Spatial gene expression prediction | [Graph-and-Geometric-Learning/STPath](https://github.com/Graph-and-Geometric-Learning/STPath) |
+| Patho-R1 | Morphology descriptions of selected regions | [Wenchuan-Zhang/Patho-R1](https://github.com/Wenchuan-Zhang/Patho-R1) |
+| PathoCLIP | Text-image retrieval of tissue regions | [Patho-R1/clip](https://github.com/Wenchuan-Zhang/Patho-R1/tree/main/clip) |
+| OpenSlide | Whole-slide image reading | [openslide/openslide](https://github.com/openslide/openslide) |
+
+PathoCLIP is distributed within the Patho-R1 project. Follow the model access
+instructions in the upstream repositories to obtain the corresponding weights.
+See [external model setup](docs/model_setup.md) for the interfaces expected by
+the stPathAgent adapters.
+
+### Study evaluation tools and baselines
+
+These links identify the original tools used for comparison and ROI similarity
+analysis. They are not required for core agent inference, and their evaluation
+runners and checkpoints are not included in this repository.
+
+| Tool or model | Use in the study | Official code repository |
+| --- | --- | --- |
+| CONCH | Image embeddings for ROI similarity analysis | [mahmoodlab/CONCH](https://github.com/mahmoodlab/CONCH) |
+| SlideChat | Whole-slide vision-language baseline | [uni-medical/SlideChat](https://github.com/uni-medical/SlideChat) |
+| WSI-LLaVA | Whole-slide vision-language baseline | [XinhengLyu/WSI-LLaVA](https://github.com/XinhengLyu/WSI-LLaVA) |
+| LLaVA-Med | Biomedical vision-language baseline | [microsoft/LLaVA-Med](https://github.com/microsoft/LLaVA-Med) |
+| Quilt-LLaVA | Pathology vision-language baseline | [aldraus/quilt-llava](https://github.com/aldraus/quilt-llava) |
+
 ## Installation
 
 Use Python 3.10 or later in a dedicated environment. A CUDA-capable GPU is needed

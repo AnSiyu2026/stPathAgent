@@ -1,7 +1,8 @@
 # External model setup
 
 The core package does not download, bundle or modify external repositories or
-model weights. Configure existing installations with `examples/local_paths.yaml`:
+model weights. Obtain them from the [official tool repositories](../README.md#official-tool-repositories).
+Configure existing installations with `examples/local_paths.yaml`:
 
 | Environment variable | Expected resource |
 | --- | --- |
