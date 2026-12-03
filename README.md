@@ -124,7 +124,7 @@ redact credential fields. API requests include task text, regional captions and
 expression summaries. Remove patient identifiers before inference and confirm that
 your data governance permits sending this information to the configured service.
 
-## Single-slide classification
+## Diagnostic classification
 
 Provide the complete question and all answer options. Use `--organ` for independently
 known organ context. Do not include a reference diagnosis or outcome in the task.
@@ -141,7 +141,7 @@ stpathagent \
 `python -m pathology_agent` and `python run_agent.py` expose the same interface.
 GPU indices are relative to `CUDA_VISIBLE_DEVICES` when that variable is set.
 
-## Multi-slide report generation
+## Report generation
 
 Pass all slides belonging to one case. Preprocessing remains slide specific.
 Retrieval searches the joint candidate pool, with slide identity preserved in
