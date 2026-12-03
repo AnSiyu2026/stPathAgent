@@ -1,0 +1,5 @@
+Which histological subtype is best supported by this breast tissue?
+Options:
+A. Invasive ductal carcinoma, no special type
+B. Invasive lobular carcinoma
+Return the option letter in final_answer and cite supporting ROI IDs in reasoning.

@@ -1,0 +1,11 @@
+caption_context:
+  organ_site: breast
+  stain: hematoxylin and eosin
+diagnosis_context:
+  organ_site: breast
+  diagnostic_task: Histological subtype classification
+  morphology_focus:
+    - Examine epithelial architecture, cell cohesion and the tumor-stroma interface.
+  sufficiency_policy:
+    - Choose the best supported diagnosis from the supplied answer options.
+    - Keep reasoning and ROI identifiers outside the final_answer field.

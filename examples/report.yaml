@@ -1,0 +1,8 @@
+diagnosis_context:
+  diagnostic_task: Pathology report generation
+  sufficiency_policy:
+    - Write one concise paragraph beginning with the known organ and supported principal diagnosis.
+    - Include supported subtype and relevant architectural, cytological and stromal findings.
+    - Include grade, invasion, margins and stage only when established by the supplied evidence.
+    - Do not invent measurements, assay results, treatment history or negative findings.
+    - Keep detailed reasoning and ROI identifiers separate from the final report.

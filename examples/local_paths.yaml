@@ -1,0 +1,13 @@
+# Paths are relative to this YAML file. Environment variables are supported.
+paths:
+  trident_root: ${TRIDENT_ROOT}
+  stpath_root: ${STPATH_ROOT}
+gigapath:
+  checkpoint_path: ${GIGAPATH_CHECKPOINT}
+stpath:
+  model_weight_path: ${STPATH_CHECKPOINT}
+  gene_voc_path: ${STPATH_GENE_VOCABULARY}
+pathoclip:
+  checkpoint_path: ${PATHOCLIP_CHECKPOINT}
+pathor1:
+  checkpoint_path: ${PATHOR1_CHECKPOINT}

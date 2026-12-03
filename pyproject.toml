@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stpathagent"
+version = "0.1.0"
+description = "Interpretable whole-slide reasoning with morphology and spatial expression"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6", "numpy>=1.24,<2", "Pillow>=10", "h5py>=3.8",
+  "pandas>=2", "threadpoolctl>=3", "openai>=1",
+]
+
+[project.optional-dependencies]
+models = [
+  "torch>=2.5,<2.6", "torchvision>=0.20,<0.21", "transformers>=4.51,<5",
+  "timm>=1.0,<1.1", "open_clip_torch>=3.3,<4", "qwen-vl-utils>=0.0.10",
+  "accelerate>=1", "openslide-python>=1.4", "geopandas>=1",
+]
+test = ["pytest>=8", "torch>=2.5,<2.6"]
+
+[project.scripts]
+stpathagent = "pathology_agent.cli:main"
+stpathagent-learn = "pathology_agent.policy_learning:main"
+stpathagent-memory = "pathology_agent.memory_builder:main"
+
+[tool.setuptools.packages.find]
+include = ["pathology_agent*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+pathology_agent = ["configs/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

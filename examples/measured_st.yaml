@@ -1,0 +1,11 @@
+spatial_expression:
+  source: measured
+measured_expression:
+  count_matrix: ../data/case/counts.tsv.gz
+  spot_coordinates: ../data/case/spots.csv
+  mpp: 0.5
+trident:
+  image_mpp: 0.5
+  force_image_mpp_for_all: true
+  use_mpp_for_patching: true
+# Replace both MPP values with verified calibration for the registered H&E image.

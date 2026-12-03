@@ -1,0 +1,142 @@
+paths:
+  trident_root: external/TRIDENT
+  stpath_root: external/STPath
+
+evidence:
+  mode: full
+  conflict_filtering: true
+
+patching:
+  scales: [2.5x, 10x, 20x]
+  patch_size: 256
+  overlap: 0
+  tissue_threshold: 0.5
+  min_tissue_proportion: 0.5
+  backend: direct
+  shared_20x_encoding: true
+
+retrieval:
+  top_k_per_query: 20
+  max_new_rois_per_iteration: 10
+  iou_threshold: 0.5
+
+iteration:
+  max_iterations: 3
+  force_choice_on_final_iteration: false
+
+llm:
+  provider: openai
+  model: deepseek-v4-flash
+  base_url: https://api.deepseek.com
+  api_key_env: DEEPSEEK_API_KEY
+  temperature: 0.0
+  max_retries: 3
+  timeout_seconds: 180
+  timeout_seconds_by_prompt:
+    llm_training_policy_summarizer: 600
+    llm_training_policy_reviewer: 600
+  thinking:
+    enabled: true
+    enable_for: [llm_5_sufficiency, llm_training_policy_summarizer, llm_training_policy_reviewer]
+    reasoning_effort: high
+    type: enabled
+
+runtime:
+  cpu_threads: 8
+  interop_threads: 1
+
+trident:
+  python: null
+  segmenter: hest
+  gpu: 0
+  max_workers: 1
+  reader_type: openslide
+  dump_patches: false
+
+gigapath:
+  checkpoint_path: models/gigapath/pytorch_model.bin
+  device: cuda:0
+  batch_size: 64
+  num_workers: 4
+  pin_memory: true
+  prefetch_factor: 2
+
+stpath:
+  scales: [20x]
+  model_weight_path: models/stpath/stfm.pth
+  gene_voc_path: external/STPath/utils_data/symbol2ensembl.json
+  device: 0
+  organ_type: null
+  tech_type: null
+  inference_batch_size: 2048
+
+pathoclip:
+  model_name: ViT-L-14
+  checkpoint_path: models/pathoclip/Patho-CLIP-L.pt
+  device: cuda:0
+  embedding_batch_size: 64
+  num_workers: 4
+  pin_memory: true
+  prefetch_factor: 2
+
+pathor1:
+  checkpoint_path: models/pathor1
+  device_map: auto
+  torch_dtype: auto
+  max_new_tokens: 512
+  prompt_profile: morphology
+
+signature_designer:
+  enabled: true
+  frozen_signatures: {}
+  replace_configured_signatures: true
+  fallback_to_configured: false
+  max_signatures: 8
+  max_genes_per_signature: 8
+  min_genes_per_signature: 1
+  canonicalize_gene_aliases: true
+  use_builtin_gene_aliases: true
+  repair_enabled: true
+  repair_missing_fraction_threshold: 0.4
+  repair_min_missing_genes: 1
+  cache: true
+  cache_dir: null
+
+st_roi_catalog:
+  max_candidates: 240
+  top_k_per_signature: 12
+  bottom_k_per_signature: 4
+  composite_scores: []
+
+roi_signature_aggregation:
+  reference_scale: 20x
+  include_distribution_stats: true
+  top_fraction: 0.2
+  percentile: 90
+
+wsi_signature_summary:
+  reference_scale: 20x
+  save_compact_outputs: true
+  compact_output_subdir: final
+  signature_topology:
+    enabled: auto
+    hotspot_percentile: 90
+    min_patches: 16
+    include_pairwise_colocalization: true
+    max_pairs: 28
+    absolute_thresholds: {}
+
+experience_memory:
+  enabled: false
+  memory_path: null
+  top_k: 8
+  max_similar_cases: 5
+  task_match: true
+  normalize: true
+
+multi_slide:
+  preprocessing_workers: 1
+
+outputs:
+  save_intermediate_json: true
+  save_final_report: true

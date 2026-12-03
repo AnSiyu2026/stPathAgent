@@ -1,0 +1,4 @@
+Generate a concise English pathology report for the supplied tissue slides.
+Use the provided organ context. State the principal diagnosis and key supporting
+microscopic findings in one paragraph. All slides belong to the same case.
+Keep the evidence assessment and ROI references in the separate reasoning field.
