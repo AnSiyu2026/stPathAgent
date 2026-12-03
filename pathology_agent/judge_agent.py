@@ -29,7 +29,6 @@ class JudgeAgent:
         rois: list[dict[str, Any]],
         iteration: int,
         wsi_signature_summary: dict[str, Any] | None = None,
-        experience_memory_summary: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """
         Call LLM 5 and normalize the sufficiency result.
@@ -40,7 +39,6 @@ class JudgeAgent:
                 rois_with_ids=rois_with_ids(rois),
                 iteration=iteration,
                 wsi_signature_summary=wsi_signature_summary or {},
-                experience_memory_summary=experience_memory_summary or {},
             )
         except LLMJSONError as exc:
             self.logger.error("LLM 5 sufficiency judgment failed at iteration %s: %s", iteration, exc)
@@ -49,7 +47,6 @@ class JudgeAgent:
                 "missing_evidence": [f"LLM 5 sufficiency judgment failed: {exc}"],
                 "final_answer": None,
                 "reasoning": None,
-                "experience_memory": experience_memory_summary or {},
             }
 
         if self._should_force_single_route_decision(task, rois, iteration, result):
@@ -64,7 +61,6 @@ class JudgeAgent:
                     rois_with_ids=rois_with_ids(rois),
                     iteration=iteration,
                     wsi_signature_summary=wsi_signature_summary or {},
-                    experience_memory_summary=experience_memory_summary or {},
                 )
                 option = _normalize_option_identifier(fallback.get("final_answer"), task)
                 if bool(fallback.get("sufficient")) and option:
@@ -96,7 +92,6 @@ class JudgeAgent:
                     rois_with_ids=rois_with_ids(rois),
                     iteration=iteration,
                     wsi_signature_summary=wsi_signature_summary or {},
-                    experience_memory_summary=experience_memory_summary or {},
                     missing_evidence=result.get("missing_evidence") or [],
                 )
                 option = _normalize_option_identifier(fallback.get("final_answer"), task)
@@ -122,7 +117,6 @@ class JudgeAgent:
             "missing_evidence": result.get("missing_evidence") or [],
             "final_answer": result.get("final_answer"),
             "reasoning": result.get("reasoning"),
-            "experience_memory": experience_memory_summary or {},
         }
         if not isinstance(normalized["missing_evidence"], list):
             normalized["missing_evidence"] = [str(normalized["missing_evidence"])]

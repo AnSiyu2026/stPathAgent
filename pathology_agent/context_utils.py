@@ -95,7 +95,7 @@ def format_evidence_mode_policy(config: dict[str, Any]) -> str:
         return "\n".join(
             [
                 "- Assess sufficiency from retained H&E morphology in morphology-only mode.",
-                "- STPath genes, molecular Signatures, Signature topology, molecular ROI values, and training experience memory are intentionally unavailable. Never request them or list their absence as missing evidence.",
+                "- STPath genes, molecular Signatures, Signature topology, and molecular ROI values are intentionally unavailable. Never request them or list their absence as missing evidence.",
                 "- External IHC, ISH, sequencing, or other assays are not supplied by this workflow. Do not report inferred findings as measured assay results.",
                 "- Select an available semantic option only when retained morphology supports the distinction. Keep unresolved evidence gaps explicit.",
                 "- Do not equate absent molecular evidence with a negative marker result, the lowest score, option A, or any other default class.",

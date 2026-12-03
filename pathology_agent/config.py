@@ -16,7 +16,6 @@ PATH_FIELDS = {
     "pathor1": ("checkpoint_path",),
     "stpath": ("model_weight_path", "gene_voc_path"),
     "signature_designer": ("cache_dir",),
-    "experience_memory": ("memory_path",),
     "measured_expression": ("count_matrix", "spot_coordinates"),
 }
 

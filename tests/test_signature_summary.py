@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pathology_agent.experience_memory import build_feature_vector
+from pathology_agent.policy_features import build_feature_vector
 from pathology_agent.signature_summary import (
     build_wsi_signature_summary,
     save_wsi_signature_summary_outputs,

@@ -89,19 +89,3 @@ across rounds are rejected.
 Failed candidate validation leaves existing learned policy files in place. Inspect
 the failure diagnostics before retrying. Keep the selected policy fixed during
 evaluation and never use test labels to choose rules or thresholds.
-
-## Optional training-example memory
-
-The inference memory is separate from textual policies and is disabled by default.
-Build it only from the designated training cases:
-
-```bash
-stpathagent-memory --input_dir /path/to/training/cases \
-  --output /path/to/training/memory.jsonl
-```
-
-Enable it through an overlay setting `experience_memory.enabled: true` and
-`experience_memory.memory_path`. The runtime retrieves similar feature summaries
-and supplies labeled training examples as contextual guidance. Case IDs and
-reference labels in the memory may be sent to the configured text API. Use
-deidentified identifiers and keep the memory outside version control.

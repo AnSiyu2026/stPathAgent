@@ -23,6 +23,5 @@ data/
 *.h5
 *.h5ad
 *.log
-memory.jsonl
 case_metadata.json
 question_metadata.json

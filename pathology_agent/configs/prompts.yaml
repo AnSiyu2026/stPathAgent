@@ -393,15 +393,11 @@ llm_5_sufficiency:
     Whole-slide reference-scale Signature summary:
     {wsi_signature_summary_json}
 
-    Training-set calibrated experience memory:
-    {experience_memory_summary_json}
-
     Retained ROI evidence:
     {rois_json}
 
     Decide whether evidence is sufficient for the configured diagnostic task. If sufficient, final reasoning must cite ROI IDs such as ROI_0001 and ROI_0003.
     For forced-choice tasks, choose the diagnostic class by interpreting the option content, not by memorizing or assigning meaning to option letters. Use the option letter only as the final output identifier after the class content has been selected.
-    Use the training-set experience memory as a cohort-calibrated prior for ambiguous cases. It summarizes similar labeled training cases and the signals that matched this WSI. Do not treat it as direct evidence from the current slide, and do not let it override strong direct ROI evidence or whole-slide Signature evidence.
     Use the whole-slide Signature summary to judge whether retained high-scoring ROIs are representative, clustered, or only focal outliers. Do not generalize a focal signal to the entire slide without supporting distributional evidence.
     A summary section with status=not_computed represents missing evidence, not evidence of zero hotspots.
     When signature_topology is computed with threshold_source=within_slide_ranked_percentile, interpret component structure, Moran's I, and pairwise colocalization as relative spatial geometry only. Its hotspot fraction is intentionally rank-controlled and must not be used as absolute expression abundance; use the whole-slide Signature percentiles for abundance.
@@ -450,9 +446,6 @@ llm_5_forced_choice:
     Whole-slide Signature summary:
     {wsi_signature_summary_json}
 
-    Training experience memory:
-    {experience_memory_summary_json}
-
     Retained ROI evidence:
     {rois_json}
 
@@ -487,9 +480,6 @@ llm_5_single_route_forced_choice:
 
     Whole-slide Signature summary, which may be intentionally unavailable:
     {wsi_signature_summary_json}
-
-    Training experience memory, which may be intentionally unavailable:
-    {experience_memory_summary_json}
 
     Retained evidence from the enabled modality:
     {rois_json}

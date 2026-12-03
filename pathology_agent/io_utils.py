@@ -146,10 +146,6 @@ def save_final_report(result: dict[str, Any], path: str | Path) -> None:
         "",
         str(result.get("reasoning") or "Evidence is incomplete."),
         "",
-        "## Experience Memory",
-        "",
-        _format_experience_memory(result.get("experience_memory")),
-        "",
         "## ROI Evidence Table",
         "",
         "| ROI ID | Source | Scale | Coords | Query | Signature | Caption |",
@@ -175,22 +171,6 @@ def save_final_report(result: dict[str, Any], path: str | Path) -> None:
         )
     with open(path, "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
-
-
-def _format_experience_memory(memory: Any) -> str:
-    if not isinstance(memory, dict) or not memory:
-        return "No training-set experience memory was used."
-    if not memory.get("enabled"):
-        return "Training-set experience memory is disabled."
-    if not memory.get("available"):
-        return f"Training-set experience memory unavailable: {memory.get('reason', 'no matching records')}."
-    compact = {
-        "top_k": memory.get("top_k"),
-        "nearest_case_distribution": memory.get("nearest_case_distribution"),
-        "calibration_advice": memory.get("calibration_advice"),
-        "similar_cases": memory.get("similar_cases"),
-    }
-    return "```json\n" + json.dumps(compact, indent=2, ensure_ascii=True) + "\n```"
 
 
 def safe_symlink_or_copy(src: str | Path, dst: str | Path) -> str:

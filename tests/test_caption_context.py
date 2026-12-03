@@ -208,7 +208,7 @@ class CaptionEvidencePromptTests(unittest.TestCase):
             "missing_evidence_json": "[]", "existing_rois_json": "[]", "signature_scores_json": "{}",
             "signature_json": "{}", "caption": "Cohesive nests; the captioner's class verdict is ignored.",
             "morphology_query_mode_policy": "policy", "wsi_signature_summary_json": "{}",
-            "experience_memory_summary_json": "{}", "rois_json": "[]", "evidence_mode_policy": "policy",
+            "rois_json": "[]", "evidence_mode_policy": "policy",
             "training_evidence_summary_json": "{}", "draft_policy_json": "{}",
             "validation_issues_json": "[]", "max_policy_items": 10,
         }

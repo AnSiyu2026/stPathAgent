@@ -41,6 +41,7 @@ def test_packaged_configuration_resources():
     assert "llm_training_policy_reviewer" in prompts
     assert "llm_5_sufficiency" in prompts
     assert (CONFIG_DIR / "signatures.yaml").is_file()
+    assert "experience_memory" not in load_config()
 
 
 def test_default_paths_follow_working_directory(tmp_path, monkeypatch):
@@ -112,8 +113,10 @@ def test_public_cli_offline_pipeline(tmp_path, mock_config, slide_count):
     assert result["status"] == "sufficient"
     assert result["rois"]
     assert "Mock" in result["final_answer"]
+    assert "experience_memory" not in result
     assert (output / "stpath/active_signatures.json").is_file()
     assert (output / "final/final_report.md").is_file()
+    assert "Experience Memory" not in (output / "final/final_report.md").read_text()
     assert (output / "run_config.yaml").is_file()
     if slide_count == 2:
         patches = json.loads((output / "multislide_patches.json").read_text())
@@ -160,6 +163,25 @@ def test_forced_answers_require_explicit_configuration(mode):
     judge = JudgeAgent(Mock(), {"evidence": {"mode": mode}})
     assert judge.force_final_choice is False
     assert judge.force_single_route_choice is False
+
+
+@pytest.mark.parametrize("method", ["judge_sufficiency", "force_final_decision", "force_single_route_decision"])
+def test_final_judge_prompts_render_with_current_case_evidence(monkeypatch, method):
+    llm = LLMWrapper({"llm": {"max_retries": 1}}, load_yaml(CONFIG_DIR / "prompts.yaml"))
+    completion = Mock(return_value='{"final_answer": "A", "reasoning": "ROI_0001"}')
+    monkeypatch.setattr(llm, "_complete_text", completion)
+    result = getattr(llm, method)(
+        task="Options:\nA. Class one\nB. Class two",
+        rois_with_ids=[{"roi_id": "ROI_0001", "caption": "Synthetic epithelial structures."}],
+        iteration=0,
+        wsi_signature_summary={"signatures": {"proliferation": {"p50": 0.5}}},
+    )
+    assert result["final_answer"] == "A"
+    completion.assert_called_once()
+    user_prompt = completion.call_args.args[1]
+    assert "ROI_0001" in user_prompt
+    assert "proliferation" in user_prompt
+    assert "memory" not in user_prompt.lower()
 
 
 def test_single_route_forced_answer_preserves_evidence_gap():

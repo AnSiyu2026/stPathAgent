@@ -126,14 +126,6 @@ wsi_signature_summary:
     max_pairs: 28
     absolute_thresholds: {}
 
-experience_memory:
-  enabled: false
-  memory_path: null
-  top_k: 8
-  max_similar_cases: 5
-  task_match: true
-  normalize: true
-
 multi_slide:
   preprocessing_workers: 1
 

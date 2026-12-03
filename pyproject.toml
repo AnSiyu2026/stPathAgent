@@ -24,7 +24,6 @@ test = ["pytest>=8", "torch>=2.5,<2.6"]
 [project.scripts]
 stpathagent = "pathology_agent.cli:main"
 stpathagent-learn = "pathology_agent.policy_learning:main"
-stpathagent-memory = "pathology_agent.memory_builder:main"
 
 [tool.setuptools.packages.find]
 include = ["pathology_agent*"]

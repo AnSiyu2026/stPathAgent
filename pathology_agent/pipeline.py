@@ -19,7 +19,6 @@ from pathology_agent.io_utils import (
     save_json,
 )
 from pathology_agent.gigapath_wrapper import GigaPathWrapper
-from pathology_agent.experience_memory import ExperienceMemory
 from pathology_agent.judge_agent import JudgeAgent
 from pathology_agent.llm_wrapper import LLMWrapper
 from pathology_agent.logging_utils import setup_logger
@@ -323,13 +322,9 @@ class PathologyAgentPipeline:
                        if separate_signature_patches else {}),
                 )
             all_rois.extend(morph_rois)
-            experience_memory_summary = self.experience_memory.retrieve(
-                task=task, rois=all_rois, wsi_signature_summary=wsi_signature_summary,
-            )
             judgment = self.judge_agent.judge_sufficiency(
                 task=task, rois=all_rois, iteration=iteration,
                 wsi_signature_summary=wsi_signature_summary,
-                experience_memory_summary=experience_memory_summary,
             )
             self._save_iteration(output_dir, iteration, st_rois, morph_rois, all_rois, judgment)
             self.logger.info(
@@ -450,7 +445,6 @@ class PathologyAgentPipeline:
         self.stpath = STPathWrapper(self.config)
         self.pathoclip = PathoCLIPWrapper(self.config)
         self.pathor1 = PathoR1Wrapper(self.config)
-        self.experience_memory = ExperienceMemory(self.config)
         self.signature_designer = SignatureDesigner(self.llm, self.config)
         self.st_agent = STAgent(self.stpath, self.pathor1, self.llm, self.config)
         self.morphology_agent = MorphologyAgent(self.pathoclip, self.pathor1, self.llm, self.config)
@@ -554,7 +548,6 @@ class PathologyAgentPipeline:
             "evidence_mode": self.evidence_mode,
             "final_answer": judgment.get("final_answer"),
             "reasoning": judgment.get("reasoning"),
-            "experience_memory": copy.deepcopy(judgment.get("experience_memory", {})),
             "rois": copy.deepcopy(rois),
             "missing_evidence": missing_evidence,
         }

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from pathology_agent.config import CONFIG_DIR, DEFAULT_CONFIG, load_config
-from pathology_agent.experience_memory import (
+from pathology_agent.policy_features import (
     build_feature_vector,
     compact_rois,
     load_case_metadata,

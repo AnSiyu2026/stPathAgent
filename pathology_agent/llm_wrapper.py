@@ -176,7 +176,6 @@ class LLMWrapper:
         rois_with_ids: list[dict[str, Any]],
         iteration: int,
         wsi_signature_summary: dict[str, Any] | None = None,
-        experience_memory_summary: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         return self.complete_json(
             "llm_5_sufficiency",
@@ -185,7 +184,6 @@ class LLMWrapper:
                 "iteration": iteration,
                 "rois_json": json.dumps(rois_with_ids, ensure_ascii=True),
                 "wsi_signature_summary_json": json.dumps(wsi_signature_summary or {}, ensure_ascii=True),
-                "experience_memory_summary_json": json.dumps(experience_memory_summary or {}, ensure_ascii=True),
             },
         )
 
@@ -195,7 +193,6 @@ class LLMWrapper:
         rois_with_ids: list[dict[str, Any]],
         iteration: int,
         wsi_signature_summary: dict[str, Any] | None = None,
-        experience_memory_summary: dict[str, Any] | None = None,
         missing_evidence: list[str] | None = None,
     ) -> dict[str, Any]:
         return self.complete_json(
@@ -205,7 +202,6 @@ class LLMWrapper:
                 "iteration": iteration,
                 "rois_json": json.dumps(rois_with_ids, ensure_ascii=True),
                 "wsi_signature_summary_json": json.dumps(wsi_signature_summary or {}, ensure_ascii=True),
-                "experience_memory_summary_json": json.dumps(experience_memory_summary or {}, ensure_ascii=True),
                 "missing_evidence_json": json.dumps(missing_evidence or [], ensure_ascii=True),
             },
         )
@@ -216,7 +212,6 @@ class LLMWrapper:
         rois_with_ids: list[dict[str, Any]],
         iteration: int,
         wsi_signature_summary: dict[str, Any] | None = None,
-        experience_memory_summary: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         return self.complete_json(
             "llm_5_single_route_forced_choice",
@@ -225,7 +220,6 @@ class LLMWrapper:
                 "iteration": iteration,
                 "rois_json": json.dumps(rois_with_ids, ensure_ascii=True),
                 "wsi_signature_summary_json": json.dumps(wsi_signature_summary or {}, ensure_ascii=True),
-                "experience_memory_summary_json": json.dumps(experience_memory_summary or {}, ensure_ascii=True),
             },
         )
 
