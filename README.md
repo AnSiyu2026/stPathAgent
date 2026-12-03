@@ -12,6 +12,14 @@ Spatial transcriptomics (ST) maps gene expression within tissue, complementing m
 
 ![Figure 3](assets/figures/Fig3_evaluation_inventory.png)
 
+## Diagnostic classification results
+
+![Figure 4 panels a-d and g-h](assets/figures/Diagnostic_classification_results.png)
+
+## Report generation results
+
+![Figure 7 panels a-c](assets/figures/Report_generation_results.png)
+
 ## Core components
 
 | Component | Implementation | Responsibility |
