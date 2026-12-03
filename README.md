@@ -229,19 +229,6 @@ identity checks do not replace proper separation of case outputs or model versio
 `--mpp` accepts verified micrometers-per-pixel calibration, not a guessed default.
 Do not use the same MPP override for multiple slides with different calibrations.
 
-## Software tests
-
-```bash
-python -m pip install -e '.[test]'
-python -m pytest
-```
-
-Tests use synthetic fixtures and mocked model calls. They cover configuration,
-input safety, signature caching, image handling, policy validation, and single-
-and multi-slide workflow execution. They do not establish diagnostic performance
-or verify external model checkpoint compatibility. Flags named `mock` are for
-software tests only and are disabled in normal configuration.
-
 ## Scope and licensing
 
 This is research software. Predicted expression is not a measured molecular assay,

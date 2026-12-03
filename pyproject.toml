@@ -19,7 +19,6 @@ models = [
   "timm>=1.0,<1.1", "open_clip_torch>=3.3,<4", "qwen-vl-utils>=0.0.10",
   "accelerate>=1", "openslide-python>=1.4", "geopandas>=1",
 ]
-test = ["pytest>=8", "torch>=2.5,<2.6"]
 
 [project.scripts]
 stpathagent = "pathology_agent.cli:main"
@@ -27,11 +26,6 @@ stpathagent-learn = "pathology_agent.policy_learning:main"
 
 [tool.setuptools.packages.find]
 include = ["pathology_agent*"]
-exclude = ["tests*"]
 
 [tool.setuptools.package-data]
 pathology_agent = ["configs/*.yaml"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra"
