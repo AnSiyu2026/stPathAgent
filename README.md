@@ -207,35 +207,3 @@ stpathagent \
 See [policy learning](docs/policy_learning.md) for the manifest schema, multiple
 training rounds and frozen signatures. Keep evaluation
 labels and outcomes separate from policy development.
-
-## Outputs and recovery
-
-Each run writes `run_config.yaml`, `pipeline.log`, retained ROI records, signature
-definitions and summaries, iterative judgments, `final/final_result.json` and
-`final/final_report.md`. The JSON includes the answer, reasoning, evidence status
-and regional findings. These records are retained for review, not stripped as
-temporary debugging output.
-
-The CLI exits with status 0 for a sufficient answer or an explicitly enabled
-forced-choice answer, 1 for an incomplete pipeline result, and 2 for invalid CLI
-arguments. Forced choice is disabled by default and remains marked as insufficient
-evidence when enabled. Existing final results are protected unless `--overwrite`
-is passed. There is no benchmark scheduling or automatic case-list resumption in
-this core implementation.
-
-`--preprocessing-dir` allows reuse of preprocessing for the same slide inputs.
-Use separate output directories for different tasks and configurations. Preprocessing
-identity checks do not replace proper separation of case outputs or model versions.
-`--mpp` accepts verified micrometers-per-pixel calibration, not a guessed default.
-Do not use the same MPP override for multiple slides with different calibrations.
-
-## Scope and licensing
-
-This is research software. Predicted expression is not a measured molecular assay,
-and generated reports require independent clinical review. Patient data, outputs
-and API keys must not be committed to a public repository.
-
-A project license has not yet been specified. Contact the authors regarding reuse
-permissions. External packages and model weights retain their own licenses and
-access restrictions. See
-[third-party dependencies](THIRD_PARTY_NOTICES.md).
