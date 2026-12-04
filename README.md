@@ -54,8 +54,6 @@ Follow each project's installation and model access instructions.
 
 PathoCLIP is distributed within the Patho-R1 project. Follow the model access
 instructions in the upstream repositories to obtain the corresponding weights.
-See [external model setup](docs/model_setup.md) for the interfaces expected by
-the stPathAgent adapters.
 
 ### Study evaluation tools and baselines
 
@@ -82,8 +80,7 @@ python -m pip install -e '.[models]'
 
 Prepare TRIDENT and STPath installations, GigaPath and PathoCLIP checkpoints, and
 a local Patho-R1 model directory. Install the native OpenSlide library and the
-dependencies listed by each external project. See [model setup](docs/model_setup.md)
-for model interfaces and dependency versions.
+dependencies listed by each external project.
 
 The default configuration expects this layout relative to the working directory:
 
@@ -164,10 +161,8 @@ stpathagent \
   --output-dir outputs/example_report
 ```
 
-For measured expression, use the registered count and coordinate format described
-in [input and output formats](docs/input_output.md) and the
-`examples/measured_st.yaml` overlay. The measured-ST adapter currently supports a
-single registered section per run.
+For measured expression, supply a registered count matrix and coordinate CSV
+using the `examples/measured_st.yaml` overlay. Use one registered section per run.
 
 ## Policy learning
 
@@ -199,6 +194,4 @@ stpathagent \
   --output-dir outputs/example_with_policy
 ```
 
-See [policy learning](docs/policy_learning.md) for the manifest schema, multiple
-training rounds and frozen signatures. Develop the policy using training cases,
-then use the saved policy for evaluation.
+Develop the policy using training cases, then use the saved policy for evaluation.
