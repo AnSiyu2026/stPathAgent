@@ -7,14 +7,13 @@ paths from that same case. The question includes the diagnostic scope and every
 answer option, or report-generation instructions. Known organ context is provided
 separately with `--organ`. Task files are UTF-8 plain text.
 
-The program never needs a reference label for inference. Training labels belong in
-the offline policy-learning manifest, not in task text or caption context.
+Store training labels in the CSV manifest used by the offline policy learner.
 
 ## Measured array ST
 
-The measured-expression adapter expects a registered histology image, a tab-separated
-count matrix and a coordinate CSV. It is an adapter for a regular array with spot
-IDs of the form `rowxcolumn`, not a reader for arbitrary spatial-omics file formats.
+For measured ST, provide one registered histology image, a tab-separated count
+matrix and a coordinate CSV per run. Use a regular array with spot IDs in the form
+`rowxcolumn`.
 
 Example count matrix, optionally gzip-compressed:
 
@@ -25,9 +24,9 @@ spot_id\tENSG00000148773\tENSG00000119888
 2x1\t15\t8
 ```
 
-The separators above denote actual tabs. Genes are Ensembl identifiers, optionally
-with version suffixes. The separate JSON vocabulary maps symbols to Ensembl IDs.
-Do not supply already log-transformed or scaled expression as raw counts.
+Use actual tabs as separators and raw, unnormalized counts as values. Gene columns
+use Ensembl identifiers, optionally with version suffixes. Provide a separate JSON
+vocabulary mapping gene symbols to Ensembl IDs.
 
 Example coordinate CSV:
 
@@ -38,24 +37,23 @@ spot_id,X,Y
 2x1,500,900
 ```
 
-`X` and `Y` are spot centers in the registered image's level-0 pixel coordinates.
-The registration must match the supplied image. Spot IDs must be unique. At least
-95% of coordinate IDs must match count-matrix rows. Counts must be finite and
-nonnegative, with a positive total count for every matched spot.
+Set `X` and `Y` to spot centers in the supplied image's level-0 pixel coordinates.
+Assign a unique ID to each spot and match at least 95% of coordinate IDs to
+count-matrix rows. Use finite, nonnegative counts and a positive total count for
+every matched spot.
 
 The adapter applies `log1p(count / total_counts_for_spot * 10000)`, using all
-measured genes in the denominator. It restricts signature design to available
-genes, skips GigaPath/STPath expression prediction, and preserves the same regional
-evidence and reasoning interfaces. No expression is imputed outside registered
-spots. The array provenance assumes a 200-micrometer pitch and 100-micrometer
-capture diameter. Other assay geometries require an adapted reader and provenance,
-not merely renamed files.
+measured genes in the denominator. Signature design uses the available genes, and
+registered spot measurements supply the expression input for regional retrieval
+and reasoning. The array metadata specifies a 200-micrometer pitch and a
+100-micrometer capture diameter. For another assay geometry, update the reader and
+array metadata to match the assay.
 
 Supply verified image calibration in both `measured_expression.mpp` and the
 TRIDENT MPP settings, as illustrated in `examples/measured_st.yaml`. Image crops
 are centered on spots and resampled to the configured patch size at the 20x
-reference scale. The crop footprint is not the molecular capture footprint.
-Multi-slide measured-ST inference is not supported by this adapter.
+reference scale. Use the patch size and MPP to determine image crop dimensions,
+and use the assay's capture diameter to describe the molecular measurement area.
 
 ## Output layout
 
@@ -84,19 +82,20 @@ the case. Slide identifiers disambiguate coordinates across sections.
 The final result includes `task`, `status`, `final_answer`, `reasoning`,
 `missing_evidence` and `rois`. ROI records include retrieval route, coordinates,
 magnification, patch path, morphology description and signature measurements when
-available. Preserve the associated patch and slide files to inspect regional
-evidence. Absolute paths in *runtime outputs* refer to the local inputs and caches.
-They are not portable patient-data bundles.
+available. Open the patch and slide paths recorded in the result to inspect the
+regional evidence. Keep the referenced input and cache files available at the
+recorded paths.
 
-The output statuses distinguish sufficient evidence, explicitly forced choice and
-incomplete processing. Do not interpret an incomplete case as a negative diagnosis.
-If forced choice is enabled, inspect the evidence-sufficiency and missing-evidence
-fields independently of the returned answer.
+Read `status` to check whether inference reached sufficient evidence, returned an
+explicitly forced choice, or ended with incomplete processing. For forced-choice
+outputs, review the evidence-sufficiency and missing-evidence fields alongside
+the answer. For incomplete processing, inspect `pipeline.log` and address the
+reported issue before rerunning the case.
 
 ## Static signatures
 
-To reuse a fixed catalog without another design request, set
-`signature_designer.frozen_signatures` in an overlay:
+To reuse a fixed set of signatures, set `signature_designer.frozen_signatures`
+in an overlay:
 
 ```yaml
 signature_designer:
@@ -107,7 +106,7 @@ signature_designer:
       rationale: Epithelial tissue context
 ```
 
-Frozen genes must be present in the selected expression vocabulary. Policy-learning
-outputs can freeze the training signature definitions to preserve the meaning of
-learned thresholds. Never transfer a numerical threshold to a different gene set,
-aggregation rule or expression normalization without recalibration.
+Choose genes present in the selected expression vocabulary. Use the frozen
+training signatures included in a learned policy to apply its numerical
+thresholds. Recalibrate thresholds when changing the gene set, aggregation rule
+or expression normalization.

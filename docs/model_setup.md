@@ -1,8 +1,8 @@
 # External model setup
 
-The core package does not download, bundle or modify external repositories or
-model weights. Obtain them from the [official tool repositories](../README.md#official-tool-repositories).
-Configure existing installations with `examples/local_paths.yaml`:
+Install the external tools and download model weights from the
+[official tool repositories](../README.md#official-tool-repositories).
+Set the following environment variables and load `examples/local_paths.yaml`:
 
 | Environment variable | Expected resource |
 | --- | --- |
@@ -28,28 +28,26 @@ stpathagent --wsi /path/to/slide.svs \
 
 The adapter invokes `run_batch_of_slides.py` with the `seg` and `coords` tasks,
 an OpenSlide reader, the HEST segmenter, a per-case input directory and a job
-directory. The Python interpreter defaults to the interpreter running the agent.
-Set `trident.python` to an absolute interpreter path if TRIDENT uses another
-environment. That interpreter must import Torch and all TRIDENT dependencies.
+directory. By default, TRIDENT uses the same Python interpreter as the agent.
+To use a separate environment, set `trident.python` to its absolute interpreter
+path and install PyTorch and the TRIDENT dependencies in that environment.
 
-The default direct-cropping backend requires coordinate HDF5 files under
-`<scale>_<size>px_<overlap>px_overlap/patches/`. The coordinate data must include
-patch size, target magnification and source magnification metadata. The reader
+For the default direct-cropping backend, generate coordinate HDF5 files under
+`<scale>_<size>px_<overlap>px_overlap/patches/`, including patch size, target
+magnification and source magnification metadata. The reader
 uses `trident.wsi_objects.OpenSlideWSI.OpenSlideWSI`, `create_patcher()` and
-`get_tile_xy()` to crop at recorded level-0 coordinates. No complete patch-image
-dump is required. Selected patches are materialized for captioning.
+`get_tile_xy()` to crop at recorded level-0 coordinates. Images are read on demand,
+and selected patches are saved for captioning.
 
-Optional MPP-based patching requires the external command to support
-`--use_mpp_for_patching` and record `source_mpp`, `target_mpp`, `patch_size_level0`
-and `patching_scale_basis=mpp` in the coordinate HDF5 metadata. The optional PNG
-backend requires the `--dump_patches` interface. These are version-dependent
-integration requirements, not capabilities guaranteed for every upstream TRIDENT
-checkout. Verify the command's `--help` and the reader API before inference.
-This export does not bundle modified TRIDENT source.
+To use MPP-based patching, select a TRIDENT installation supporting
+`--use_mpp_for_patching`, with `source_mpp`, `target_mpp`, `patch_size_level0` and
+`patching_scale_basis=mpp` recorded in the coordinate HDF5 metadata. To use the PNG
+backend, select an installation providing `--dump_patches`. Check the installed
+command's `--help` and reader API for the backend you choose.
 
-MPP overrides use a custom WSI CSV with `wsi,mpp` columns. Missing physical
-calibration must be resolved from scanner metadata or validated registration.
-An incorrect MPP changes the physical region sampled at every magnification.
+Provide MPP overrides in a custom WSI CSV with `wsi,mpp` columns. Obtain the MPP
+for each slide from scanner metadata or validated image registration to set the
+physical size of sampled regions.
 
 ## Encoders and STPath
 
@@ -58,22 +56,22 @@ path extracts 20x features in batches. PathoCLIP uses normalized OpenCLIP image 
 text embeddings for cosine-similarity retrieval. When enabled, shared 20x encoding
 reads each patch once before applying the separate model transforms.
 
-STPath must expose `stpath.app.pipeline.inference.STPathInference` and the model
-and tokenizer interfaces used by `stpath_wrapper.py`. The adapter supplies visual
-features and spatial coordinates in batches and maps gene identifiers back to
-symbols through the configured vocabulary. A different STPath API needs a matching
-adapter. Only configure organ or technology conditioning labels accepted by the
-installed predictor.
+Use an STPath installation exposing `stpath.app.pipeline.inference.STPathInference`
+and the model and tokenizer interfaces used by `stpath_wrapper.py`. The adapter
+supplies visual features and spatial coordinates in batches and maps gene identifiers back to
+symbols through the configured vocabulary. For another STPath API, update the
+adapter to match that interface. Set organ and technology conditioning using the
+labels accepted by the installed predictor.
 
 Patho-R1 is loaded with `Qwen2_5_VLForConditionalGeneration`, `AutoProcessor` and
 `qwen_vl_utils`. The captioner receives selected images and known organ context.
-It does not receive ground-truth labels. `pathor1.prompt_profile` accepts
-`morphology` and `observation_only`.
+Set `pathor1.prompt_profile` to `morphology` or `observation_only` to choose the
+image-description prompt.
 
 ## Dependency reference
 
-The following versions were present in the source working environment. The release
-checks exercise software with mocked inference, not a fresh full-model installation.
+Use the following versions from the source working environment as a reference
+when configuring model dependencies.
 
 | Dependency | Version |
 | --- | --- |
@@ -87,7 +85,5 @@ checks exercise software with mocked inference, not a fresh full-model installat
 | geopandas / PyYAML | 1.1.3 / 6.0.3 |
 | openai / threadpoolctl | 2.38.0 / 3.6.0 |
 
-External repositories can impose different dependency constraints. Resolve those
-constraints in a dedicated environment and verify checkpoint loading before
-processing a cohort. The optional package dependency ranges are not a complete
-lockfile for external repositories.
+Install each external project's dependencies in a dedicated environment. Verify
+checkpoint loading with an example case before processing a cohort.

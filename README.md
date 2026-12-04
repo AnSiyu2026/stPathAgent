@@ -39,8 +39,8 @@ All implementations are under `pathology_agent/`. LLM prompts are packaged under
 
 ## Official tool repositories
 
-Obtain external code and checkpoints through the original projects below. Each
-project documents installation, model access and applicable license terms.
+Use the official projects below to install external tools and obtain checkpoints.
+Follow each project's installation and model access instructions.
 
 | Tool | Role in stPathAgent | Official code repository |
 | --- | --- | --- |
@@ -59,9 +59,7 @@ the stPathAgent adapters.
 
 ### Study evaluation tools and baselines
 
-These links identify the original tools used for comparison and ROI similarity
-analysis. They are not required for core agent inference, and their evaluation
-runners and checkpoints are not included in this repository.
+Use the following projects for baseline inference and ROI similarity analysis.
 
 | Tool or model | Use in the study | Official code repository |
 | --- | --- | --- |
@@ -82,12 +80,10 @@ cd stPathAgent
 python -m pip install -e '.[models]'
 ```
 
-The package installs adapters, not the external model repositories or checkpoints.
-Prepare compatible TRIDENT and STPath installations, GigaPath and PathoCLIP
-checkpoints, and a local Patho-R1 model directory. Install the native OpenSlide
-library for your operating system. Install any additional dependencies required by
-the external model repositories separately. See [model setup](docs/model_setup.md)
-for the integration interfaces and dependency versions.
+Prepare TRIDENT and STPath installations, GigaPath and PathoCLIP checkpoints, and
+a local Patho-R1 model directory. Install the native OpenSlide library and the
+dependencies listed by each external project. See [model setup](docs/model_setup.md)
+for model interfaces and dependency versions.
 
 The default configuration expects this layout relative to the working directory:
 
@@ -103,9 +99,8 @@ models/
   pathor1/
 ```
 
-Alternatively, set the path variables used in `examples/local_paths.yaml` and pass
-that file as a `--task-config` overlay. Model access and usage remain subject to
-each provider's terms.
+To use existing model locations, set the environment variables in
+`examples/local_paths.yaml` and pass that file with `--task-config`.
 
 ## Configuration
 
@@ -115,16 +110,16 @@ last. Relative paths in an overlay are resolved against that YAML file's directo
 Relative paths in the packaged default are resolved against the current working
 directory. Paths support environment variables and `~`.
 
-`evidence.mode` selects `full`, `morphology_only` or `st_only`.
-`evidence.conflict_filtering` controls compatibility checks between morphology and
-expression. The default uses both routes with filtering enabled. A single-route
-configuration does not silently convert missing evidence into a negative finding.
+Set `evidence.mode` to `full`, `morphology_only` or `st_only` to choose the
+retrieval routes. Set `evidence.conflict_filtering` to enable or disable
+compatibility checks between morphology and expression. The default uses both
+routes with filtering enabled.
 
 Text reasoning uses an OpenAI-compatible API client. The supplied configuration
 selects the DeepSeek endpoint and reads the key from `DEEPSEEK_API_KEY`.
 Configure `llm.model`, `llm.base_url`, token limits and thinking options for the API
-model available to your account. Keep credentials out of YAML files and source
-control. In Bash, a key can be entered without placing the value in shell history:
+model available to your account. Store the API key in an environment variable.
+Enter the key in Bash with:
 
 ```bash
 read -rs -p 'DeepSeek API key: ' DEEPSEEK_API_KEY
@@ -133,13 +128,14 @@ export DEEPSEEK_API_KEY
 
 For another credential variable, change `llm.api_key_env`. Configuration snapshots
 redact credential fields. API requests include task text, regional captions and
-expression summaries. Remove patient identifiers before inference and confirm that
-your data governance permits sending this information to the configured service.
+expression summaries. Use deidentified inputs approved for the configured API
+service.
 
 ## Diagnostic classification
 
-Provide the complete question and all answer options. Use `--organ` for independently
-known organ context. Do not include a reference diagnosis or outcome in the task.
+Provide the complete diagnostic question and all answer options in the task file.
+Set `--organ` to the known organ. Supply training labels through the policy
+learning manifest described below.
 
 ```bash
 stpathagent \
@@ -176,10 +172,9 @@ single registered section per run.
 ## Policy learning
 
 Run inference on a designated training set, then prepare a CSV manifest linking
-the predictions, training labels and case outputs. Labels are consumed by the
-offline learner, not supplied as input to inference. The learner performs balanced
-sampling when requested, summarizes numerical and morphological evidence, checks
-rule stability using internal training partitions, and reviews candidate rules.
+the predictions, training labels and case outputs. The offline learner uses the
+manifest to sample cases, summarize numerical and morphological evidence, check
+rule stability within the training set, and review candidate rules.
 
 ```bash
 stpathagent-learn \
@@ -190,9 +185,9 @@ stpathagent-learn \
   --output_dir outputs/learned_policy
 ```
 
-Use `--samples_per_class` only when each class contains the requested number of
-usable training cases. Omit the option to use all eligible cases. Apply the learned
-overlay to subsequent inference with:
+Set `--samples_per_class` to the number of usable training cases to sample from
+each class, up to the smallest class count. Omit the option to use all eligible
+cases. Apply the learned policy to subsequent inference with:
 
 ```bash
 stpathagent \
@@ -205,5 +200,5 @@ stpathagent \
 ```
 
 See [policy learning](docs/policy_learning.md) for the manifest schema, multiple
-training rounds and frozen signatures. Keep evaluation
-labels and outcomes separate from policy development.
+training rounds and frozen signatures. Develop the policy using training cases,
+then use the saved policy for evaluation.

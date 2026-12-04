@@ -1,9 +1,7 @@
 # Third-party dependencies
 
-This repository supplies integration code for external software and models.
-External source repositories, checkpoints, datasets and model licenses are not
-included in this repository. Obtain each dependency from its provider, retain the
-provider's notices, and comply with its access and redistribution terms.
+Install the dependencies below from their original providers. Follow each
+provider's access and redistribution terms and retain the accompanying notices.
 
 | Dependency | Use |
 | --- | --- |
@@ -17,13 +15,8 @@ provider's notices, and comply with its access and redistribution terms.
 | NumPy, pandas, h5py, Pillow, GeoPandas and PyYAML | Numerical data, images and configuration |
 
 Official repositories for CONCH and the study baselines are listed separately in
-the [README](README.md#study-evaluation-tools-and-baselines). These evaluation
-tools are not bundled with the core agent.
+the [README](README.md#study-evaluation-tools-and-baselines). Install the relevant
+project to run baseline inference or ROI similarity analysis.
 
-Model checkpoints may have terms distinct from their accompanying source code.
-API terms are separate from software licenses. No third-party model license is
-granted by installing this package.
-
-A project license has not yet been specified. Contact the authors regarding reuse
-permissions. This file does not grant a license or replace any upstream license
-notice.
+Review the provider's terms for the source code, checkpoints and API service you
+use. Contact the stPathAgent authors to arrange reuse permissions for this project.
